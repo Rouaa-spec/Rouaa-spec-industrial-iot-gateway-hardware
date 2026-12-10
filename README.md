@@ -30,7 +30,7 @@ En injectant manuellement du 3,3V via le port ST-Link pour contourner l'absence 
 La photo suivante présente le circuit imprimé (PCB) nu de la carte défectueuse, que j'ai inspecté en détail pour réaliser le *reverse engineering* et identifier les erreurs d'empreintes et de routage :
 
 <p align="center">
-  <img width="600" alt="Carte PCB existante" src="https://github.com/user-attachments/assets/2adf2b26-3ea6-46e0-b0f6-6448d2d67262" />
+  <img width="500" alt="Carte PCB existante" src="https://github.com/user-attachments/assets/2adf2b26-3ea6-46e0-b0f6-6448d2d67262" />
   <br />
   <sub><b>PCB vierge d'origine utilisé pour le reverse engineering</b></sub>
 </p>
