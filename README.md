@@ -1,6 +1,6 @@
 # Passerelle IoT Industrielle (Industrial IoT Gateway) — Hardware Electronics Design
 
-Ce dépôt rassemble les fichiers de conception électronique de ma **passerelle IoT industrielle (IIoT Gateway)**, que j'ai réalisée sous **Altium Designer**. Je l'ai conçue pour s'intégrer au sein d’une armoire électrique sur rail DIN afin d'offrir une alternative connectée et économique aux automates programmables (PLC) traditionnels pour la télégestion.
+Ce dépôt rassemble les fichiers de conception électronique d'une **passerelle IoT industrielle (IIoT Gateway)**, que j'ai réalisée sous **Altium Designer**. Je l'ai conçue pour s'intégrer au sein d’une armoire électrique sur rail DIN afin d'offrir une alternative connectée et économique aux automates programmables (PLC) traditionnels pour la télégestion.
 
 ---
 
