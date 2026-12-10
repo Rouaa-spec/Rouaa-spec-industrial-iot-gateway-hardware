@@ -11,7 +11,7 @@ J'ai initié ce projet par une démarche de **réingénierie (Reverse Engineerin
 <p align="center">
   <img width="500" alt="IMG_20260716_144538_109" src="https://github.com/user-attachments/assets/2585f58b-4016-4740-bfcf-59b1a6f277be" />
   <br />
-  <sub><b>Carte existante (phase de test)</b></sub>
+  <sub><b>Carte existante</b></sub>
 </p>
 
 ### 1. Démarche de Diagnostic & Défauts Identifiés
