@@ -8,6 +8,12 @@ Ce dépôt rassemble les fichiers de conception électronique d'une **passerelle
 
 J'ai initié ce projet par une démarche de **réingénierie (Reverse Engineering)** à partir d'une première carte électronique défectueuse présente au laboratoire. À l'origine, cette carte d'inspiration était un simple **nœud de collecte de données filaires** qui ne pouvait pas encore être qualifié de passerelle IoT (absence de connectivité sans fil) et souffrait de plusieurs défauts bloquants.
 
+<p align="center">
+  <img width="500" alt="IMG_20260716_144538_109" src="https://github.com/user-attachments/assets/2585f58b-4016-4740-bfcf-59b1a6f277be" />
+  <br />
+  <sub><b>Carte existante (phase de test)</b></sub>
+</p>
+
 ### 1. Démarche de Diagnostic & Défauts Identifiés
 Avant même la mise sous tension globale, j'ai mené une inspection visuelle approfondie ainsi que des tests de continuité systématiques au multimètre, ce qui m'a permis d'identifier trois erreurs critiques de conception matérielle :
 *   **Incompatibilité d'empreintes (Footprints) :** Je n'ai pas pu souder le contrôleur Ethernet (`ENC28J60T`) ni le régulateur principal 3,3V en raison d'un décalage physique entre les composants et les empreintes routées sur le PCB.
@@ -19,17 +25,9 @@ En injectant manuellement du 3,3V via le port ST-Link pour contourner l'absence 
 *   **Étage de puissance (5V) :** En alimentant la carte sous 24V DC, j'ai calibré la régulation à découpage (`LM2576S-ADJ`) via son potentiomètre pour obtenir une tension stable de **5,02V** sur la sortie secondaire, confirmant l'absence de risque de surtension.
 *   **Bus I2C et Adaptateur de niveau :** J'ai câblé un Arduino Uno configuré en esclave et programmé l'envoi cyclique de trames depuis le STM32 (Maître), validant ainsi la traduction bidirectionnelle **3,3V ↔ 5V** et l'intégrité des signaux.
 
-### Carte de départ (Base de l'étude)
+### PCB de départ (Base de l'étude)
 
-La photo suivante montre la carte existante assemblée, que j'ai raccordée à l'alimentation et à l'ordinateur lors de mes essais fonctionnels :
-
-<p align="center">
-  <img width="500" alt="IMG_20260716_144538_109" src="https://github.com/user-attachments/assets/2585f58b-4016-4740-bfcf-59b1a6f277be" />
-  <br />
-  <sub><b>Carte existante (phase de test)</b></sub>
-</p>
-
-La seconde photo présente le circuit imprimé (PCB) nu de cette même carte, que j'ai inspecté en détail pour réaliser le *reverse engineering* et identifier les erreurs d'empreintes et de routage :
+La photo suivante présente le circuit imprimé (PCB) nu de la carte défectueuse, que j'ai inspecté en détail pour réaliser le *reverse engineering* et identifier les erreurs d'empreintes et de routage :
 
 <p align="center">
   <img width="600" alt="Carte PCB existante" src="https://github.com/user-attachments/assets/2adf2b26-3ea6-46e0-b0f6-6448d2d67262" />
