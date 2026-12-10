@@ -4,16 +4,9 @@ Ce dépôt rassemble les fichiers de conception électronique d'une **passerelle
 
 ---
 
-## 🔍 Genèse du Projet : Reverse Engineering & Audit de l'Existant
+## 🔍 Genèse du Projet : Reverse Engineering & Analyse de l'Existant
 
-Ce projet est né d'une démarche de **réingénierie (Reverse Engineering)** à partir d'une première carte électronique présente au laboratoire. À l'origine, cette carte d'inspiration était un simple **nœud de collecte de données filaires** qui ne pouvait pas encore être qualifié de passerelle IoT (absence de connectivité sans fil) et souffrait de plusieurs défauts bloquants.
-
-### Carte d'origine (Base de l'étude)
-<p align="center">
-  <img width="500" alt="Carte électronique existante" src="COLLEZ_LE_LIEN_DE_L_ANCIENNE_CARTE_ICI" />
-  <br />
-  <sub><b>Carte existante auditée au laboratoire</b></sub>
-</p>
+Ce projet est né d'une démarche de **réingénierie (Reverse Engineering)** à partir d'une première carte électronique défectueuse présente au laboratoire. À l'origine, cette carte d'inspiration était un simple **nœud de collecte de données filaires** qui ne pouvait pas encore être qualifié de passerelle IoT (absence de connectivité sans fil) et souffrait de plusieurs défauts bloquants.
 
 ### 1. Démarche de Diagnostic & Défauts Identifiés
 Avant même la mise sous tension globale, une inspection visuelle approfondie et des tests de continuité systématiques au multimètre ont révélé trois erreurs critiques de conception matérielle :
@@ -25,6 +18,24 @@ Avant même la mise sous tension globale, une inspection visuelle approfondie et
 En injectant manuellement du 3,3V via le port ST-Link pour contourner l'absence du régulateur, nous avons pu valider les blocs fonctionnels réutilisables :
 *   **Étage de puissance (5V) :** Alimentée sous 24V DC, la régulation à découpage (`LM2576S-ADJ`) a été calibrée via son potentiomètre pour délivrer une tension stable de **5,02V** sur la sortie secondaire, confirmant l'absence de risque de surtension.
 *   **Bus I2C et Adaptateur de niveau :** À l'aide d'un Arduino Uno configuré en esclave, l'envoi cyclique de trames depuis le STM32 (Maître) a validé la traduction bidirectionnelle **3,3V ↔ 5V** ainsi que l'intégrité des signaux.
+
+### Carte de départ (Base de l'étude)
+
+La photo suivante montre la carte existante assemblé, raccordé à l'alimentation et à l'ordinateur lors des essais fonctionnels :
+
+<p align="center">
+  <img width="500" alt="IMG_20260716_144538_109" src="https://github.com/user-attachments/assets/2585f58b-4016-4740-bfcf-59b1a6f277be" />
+  <br />
+  <sub><b>Carte existant (phase de test)</b></sub>
+</p>
+
+La seconde photo présente le circuit imprimé (PCB) nu de cette même carte, que nous avons inspecté en détail pour réaliser le *reverse engineering* et identifier les erreurs d'empreintes et de routage :
+
+<p align="center">
+  <img width="400" alt="Carte PCB existante" src="https://github.com/user-attachments/assets/2adf2b26-3ea6-46e0-b0f6-6448d2d67262" />
+  <br />
+  <sub><b>PCB vierge d'origine utilisé pour l'audit matériel</b></sub>
+</p>
 
 ---
 
